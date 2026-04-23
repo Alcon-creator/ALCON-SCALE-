@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test HTML puro</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; margin: 0; }
+  button {
+    display: block;
+    width: 100%;
+    padding: 20px;
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  button:active { opacity: 0.7; }
+  #counter {
+    font-size: 48px;
+    font-weight: 800;
+    text-align: center;
+    margin: 20px 0;
+    color: #2563eb;
+  }
+  .info {
+    background: #fef3c7;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Test HTML puro (sin React)</h1>
+<p>Tocá el botón azul 5 veces. El número grande debe subir.</p>
+
+<div id="counter">0</div>
+
+<button
+  style="background: #2563eb"
+  onclick="document.getElementById('counter').innerText = parseInt(document.getElementById('counter').innerText) + 1"
+>
+  TOCÁ AQUÍ
+</button>
+
+<button
+  style="background: #16a34a"
+  onclick="alert('Tap detectado OK')"
+>
+  Tocá para alerta
+</button>
+
+<div class="info">
+  <strong>Si el número NO sube al tocar:</strong>
+  tu navegador móvil no está procesando taps.
+  Posibles causas: modo lector, accesibilidad de Samsung,
+  zoom bloqueado, o extensión del navegador.
+</div>
+
+</body>
+</html>

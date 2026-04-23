@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Maskable: usa todo el canvas como fondo; la letra queda en safe-zone central (40%) -->
+  <rect width="512" height="512" fill="#2563eb"/>
+  <text x="256" y="326" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="260" font-weight="900" fill="#ffffff" letter-spacing="-8">A</text>
+</svg>

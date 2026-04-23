@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Tokens de diseño — ALCON Scale
+   Mobile-first, modo claro por defecto (PRD + preferencia del admin).
+   ============================================================ */
+:root {
+  /* Superficies y texto */
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+
+  --muted: #f5f5f5;
+  --muted-foreground: #6b7280;
+
+  --border: #e5e7eb;
+
+  /* Acción principal — azul ALCON */
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  /* Estados de pedido (coinciden con la paleta de la agenda) */
+  --status-recibido: #6b7280;    /* gris */
+  --status-confirmado: #0891b2;  /* cyan */
+  --status-programado: #2563eb;  /* azul */
+  --status-en-corte: #d97706;    /* ámbar */
+  --status-listo: #16a34a;       /* verde */
+  --status-entregado: #9ca3af;   /* gris tenue */
+  --status-cancelado: #dc2626;   /* rojo */
+}
+
+@theme inline {
+  /* Mapea los CSS vars a utilidades Tailwind (bg-*, text-*, border-*, ring-*) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Evitar 300ms tap-delay en iOS viejos y mejorar la respuesta en todo lo
+   interactivo. No bloquea scroll (scroll sigue funcionando con pan-y). */
+button,
+a,
+[role="button"],
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* Evita el zoom automático de iOS al enfocar inputs (<16px) */
+input, select, textarea {
+  font-size: 16px;
+}
+
+/* Mejor apariencia del <dialog> nativo en móviles */
+dialog {
+  margin: auto;
+}
+dialog::backdrop {
+  backdrop-filter: blur(2px);
+}
